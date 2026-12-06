@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRForever — Free QR Code Generator That Never Expires (No Signup)</title>
+<meta name="description" content="Free QR code generator with static QR codes that never expire. No signup, no subscription trap, no hostage menus. URL, WiFi, vCard, email and text QR codes. Download PNG instantly.">
+<link rel="canonical" href="https://relyweb.github.io/qrforever/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QRForever — QR codes that never expire">
+<meta property="og:description" content="No signup, no subscription trap. Static QR codes that keep working forever, even if this site disappears.">
+<meta property="og:url" content="https://relyweb.github.io/qrforever/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="QRForever — QR codes that never expire">
+<meta name="twitter:description" content="No signup, no subscription trap. Static QR codes that work forever.">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path d='M0 0h3v3H0zM5 0h3v3H5zM0 5h3v3H0zM4 4h1v1H4zM6 6h2v2H6z' fill='%23111827'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QRForever","url":"https://relyweb.github.io/qrforever/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"5","priceCurrency":"USD","description":"Pro monthly"},{"@type":"Offer","price":"29","priceCurrency":"USD","description":"Pro yearly"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Will my QR code ever stop working?","acceptedAnswer":{"@type":"Answer","text":"No. QRForever makes static QR codes: your URL or data is encoded directly in the pattern. There is no redirect server, so nothing can expire or be switched off."}},
+{"@type":"Question","name":"Why did my QR code from another free generator stop working?","acceptedAnswer":{"@type":"Answer","text":"Many 'free' generators create dynamic QR codes that point to their own redirect link. When the trial ends, they disable the redirect until you pay. Static codes avoid this entirely."}},
+{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. No signup, no email, no tracking of your scans."}},
+{"@type":"Question","name":"What happens if I cancel Pro?","acceptedAnswer":{"@type":"Answer","text":"Every QR code you already made keeps working forever. You only lose access to Pro features like logos, SVG export and bulk CSV for new codes."}},
+{"@type":"Question","name":"Can I change where the QR code points after printing?","acceptedAnswer":{"@type":"Answer","text":"Not with a static code. Tip: point it at a page you own (your website or a link page) and update that page instead."}},
+{"@type":"Question","name":"Can I use the QR codes commercially?","acceptedAnswer":{"@type":"Answer","text":"Yes. Menus, flyers, business cards, real estate signs, packaging: use them anywhere, forever."}}
+]}
+</script>
+</head>
+<body>
+<header class="wrap nav">
+  <a href="#" class="brand">QRForever</a>
+  <nav aria-label="Main"><a href="#make">Create</a><a href="#why">Why</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<main>
+<section class="hero wrap">
+  <h1>QR codes that <em>never</em> expire.</h1>
+  <p class="lead">No signup. No subscription trap. No printed menus held hostage. Your data is baked into the code itself, so it keeps working forever.</p>
+  <a class="btn" href="#make">Make a free QR code</a>
+</section>
+
+<section id="make" class="wrap card">
+  <h2>Create your QR code</h2>
+  <div class="tool-grid">
+    <form id="tool" onsubmit="return false">
+      <label for="type">Type</label>
+      <select id="type">
+        <option value="url">Website URL</option>
+        <option value="text">Plain text</option>
+        <option value="wifi">WiFi network</option>
+        <option value="vcard">Contact (vCard)</option>
+        <option value="email">Email</option>
+      </select>
+
+      <div class="fields" data-type="url"><label for="f-url">URL</label><input id="f-url" type="url" value="https://example.com" placeholder="https://yourrestaurant.com/menu"></div>
+      <div class="fields" data-type="text" hidden><label for="f-text">Text</label><textarea id="f-text" rows="3">Hello!</textarea></div>
+      <div class="fields" data-type="wifi" hidden>
+        <label for="f-ssid">Network name (SSID)</label><input id="f-ssid">
+        <label for="f-pass">Password</label><input id="f-pass">
+        <label for="f-enc">Security</label><select id="f-enc"><option>WPA</option><option>WEP</option><option value="nopass">None</option></select>
+      </div>
+      <div class="fields" data-type="vcard" hidden>
+        <div class="row"><div><label for="f-first">First name</label><input id="f-first"></div><div><label for="f-last">Last name</label><input id="f-last"></div></div>
+        <label for="f-org">Company</label><input id="f-org">
+        <label for="f-tel">Phone</label><input id="f-tel" type="tel">
+        <label for="f-email">Email</label><input id="f-email" type="email">
+        <label for="f-web">Website</label><input id="f-web" type="url">
+      </div>
+      <div class="fields" data-type="email" hidden>
+        <label for="f-to">To</label><input id="f-to" type="email">
+        <label for="f-subj">Subject</label><input id="f-subj">
+        <label for="f-body">Body</label><textarea id="f-body" rows="2"></textarea>
+      </div>
+
+      <div class="row">
+        <div><label for="fg">Foreground</label><input id="fg" type="color" value="#111827"></div>
+        <div><label for="bg">Background</label><input id="bg" type="color" value="#ffffff"></div>
+      </div>
+
+      <fieldset class="pro-box">
+        <legend>Pro features</legend>
+        <label for="logo">Logo in center <span class="tag">PRO</span></label>
+        <input id="logo" type="file" accept="image/*">
+        <label for="csv">Bulk generate from CSV <span class="tag">PRO</span></label>
+        <input id="csv" type="file" accept=".csv,text/csv">
+        <small>CSV rows: <code>name,data</code> (or one data value per line). Downloads a ZIP of PNG + SVG.</small>
+        <button type="button" id="bulk-btn" class="btn ghost">Generate ZIP</button>
+        <p id="bulk-msg" role="status"></p>
+      </fieldset>
+    </form>
+
+    <div class="out">
+      <canvas id="preview" role="img" aria-label="QR code preview"></canvas>
+      <div class="actions">
+        <button type="button" id="png" class="btn">Download PNG</button>
+        <button type="button" id="svg" class="btn ghost">SVG <span class="tag">PRO</span></button>
+      </div>
+      <p class="hint free-only">Free PNGs include a small "qrforever" caption. Pro removes it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="wrap">
+  <h2>Why ours never expire</h2>
+  <div class="cols">
+    <div><h3>The trap</h3><p>Most "free" generators make <strong>dynamic</strong> codes that point to their redirect link. Trial ends, they switch it off, and your 500 printed menus scan to a paywall.</p></div>
+    <div><h3>Our fix</h3><p>QRForever makes <strong>static</strong> codes. Your URL or data is encoded directly in the black and white squares. No middleman server, nothing to switch off.</p></div>
+    <div><h3>Even if we vanish</h3><p>Codes are generated in your browser. If this site went offline tomorrow, every code you made would keep scanning forever.</p></div>
+  </div>
+</section>
+
+<section id="pricing" class="wrap">
+  <h2>Simple pricing</h2>
+  <div class="cols">
+    <div class="card price">
+      <h3>Free</h3><p class="amt">$0 <span>forever</span></p>
+      <ul><li>URL, text, WiFi, vCard, email</li><li>Custom colors</li><li>High-res PNG download</li><li>Codes never expire</li></ul>
+    </div>
+    <div class="card price best">
+      <h3>Pro</h3><p class="amt">$5<span>/mo</span> or $29<span>/yr</span></p>
+      <ul><li>Everything in Free</li><li>Logo in center</li><li>SVG export (print-ready)</li><li>Bulk generate from CSV (ZIP)</li><li>No "qrforever" caption</li></ul>
+      <a id="checkout" class="btn" href="#" rel="noopener">Get Pro</a>
+      <p class="hint">Cancel anytime. Codes you made keep working forever.</p>
+    </div>
+  </div>
+  <form id="license" class="card">
+    <h3>Already have Pro?</h3>
+    <p id="pro-status" role="status">Free plan</p>
+    <label for="license-key">Enter license key</label>
+    <div class="row"><input id="license-key" autocomplete="off" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"><button class="btn" type="submit">Activate</button></div>
+    <p id="pro-msg" role="status" aria-live="polite"></p>
+    <button type="button" id="logout" class="linkbtn pro-only">Remove license from this browser</button>
+  </form>
+</section>
+
+<section id="faq" class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Will my QR code ever stop working?</summary><p>No. QRForever makes static QR codes: your URL or data is encoded directly in the pattern. There is no redirect server, so nothing can expire or be switched off.</p></details>
+  <details><summary>Why did my QR code from another free generator stop working?</summary><p>Many "free" generators create dynamic QR codes that point to their own redirect link. When the trial ends, they disable the redirect until you pay. Static codes avoid this entirely.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. Everything runs in your browser. No signup, no email, no tracking of your scans.</p></details>
+  <details><summary>What happens if I cancel Pro?</summary><p>Every QR code you already made keeps working forever. You only lose access to Pro features like logos, SVG export and bulk CSV for new codes.</p></details>
+  <details><summary>Can I change where the QR code points after printing?</summary><p>Not with a static code. Tip: point it at a page you own (your website or a link page) and update that page instead.</p></details>
+  <details><summary>Can I use the QR codes commercially?</summary><p>Yes. Menus, flyers, business cards, real estate signs, packaging: use them anywhere, forever.</p></details>
+</section>
+</main>
+
+<footer class="wrap foot"><p>QRForever — static QR codes, no expiry, no hostage fees. <a class="checkout-link" href="#">Get Pro</a></p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>
