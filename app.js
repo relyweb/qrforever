@@ -2,6 +2,8 @@
 const CONFIG = {
   checkoutUrl: "https://YOURSTORE.lemonsqueezy.com/buy/REPLACE",
   validateUrl: "https://api.lemonsqueezy.com/v1/licenses/validate",
+  // Your Lemon Squeezy store ID (Settings → Stores). Without it, ANY store's valid key unlocks Pro.
+  storeId: 0,
   storageKey: "qrforever_license",
   footerText: "qrforever",
   size: 1024
@@ -108,7 +110,7 @@ async function activate(e) {
       body: new URLSearchParams({ license_key: key })
     });
     const json = await res.json();
-    if (json.valid === true) {
+    if (licenseOk(json)) {
       localStorage.setItem(CONFIG.storageKey, key);
       $("pro-msg").textContent = "License valid. Pro unlocked.";
       refreshPro();
@@ -186,3 +188,16 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
   showFields();
   refreshPro();
 });
+
+// ---- license guard ----
+function licenseOk(j) { return j.valid === true && (!CONFIG.storeId || j.meta?.store_id === CONFIG.storeId); }
+// Re-check the stored key weekly so cancelled/expired subscriptions lose Pro. Network errors keep Pro.
+(async () => {
+  const key = localStorage.getItem(CONFIG.storageKey), stamp = "qrforever_lic_checked";
+  if (!key || Date.now() - (+localStorage.getItem(stamp) || 0) < 7 * 864e5) return;
+  try {
+    const j = await (await fetch(CONFIG.validateUrl, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ license_key: key }) })).json();
+    if (licenseOk(j)) localStorage.setItem(stamp, Date.now());
+    else if ("valid" in j) { localStorage.removeItem(CONFIG.storageKey); location.reload(); }
+  } catch {}
+})();

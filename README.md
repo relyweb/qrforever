@@ -34,3 +34,7 @@ Local preview: `python3 -m http.server` then open http://localhost:8000.
 
 ## Launch
 See [GTM.md](GTM.md).
+
+## Required: lock licenses to your store
+In `app.js` set `CONFIG.storeId` to your Lemon Squeezy store ID (Settings → Stores, numeric). Until it's set, a valid license key from *any* Lemon Squeezy store unlocks Pro.
+Stored keys are re-checked weekly, so a cancelled or expired subscription loses Pro automatically.
